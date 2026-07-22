@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YAA Company Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="login-wrap">
+
+<div class="login-html">
+
+<input id="tab-1" type="radio" name="tab" class="sign-in" checked>
+<label for="tab-1" class="tab">Login</label>
+
+<input id="tab-2" type="radio" name="tab" class="sign-up">
+<label for="tab-2" class="tab">Register</label>
+
+<div class="login-form">
+
+<!-- LOGIN -->
+
+<div class="sign-in-htm">
+
+<div class="group">
+<label>Username</label>
+<input
+type="text"
+id="loginUser"
+class="input"
+placeholder="Username">
+</div>
+
+<div class="group">
+<label>Password</label>
+<input
+type="password"
+id="loginPass"
+class="input"
+placeholder="Password">
+</div>
+
+<div class="group">
+<button
+type="button"
+class="button"
+onclick="login()">
+Login
+</button>
+</div>
+
+<div class="hr"></div>
+
+<div class="foot-lnk">
+<a href="#">Forgot Password?</a>
+</div>
+
+</div>
+
+<!-- REGISTER -->
+
+<div class="sign-up-htm">
+
+<div class="group">
+<label>Username</label>
+<input
+type="text"
+id="regUser"
+class="input"
+placeholder="Username">
+</div>
+
+<div class="group">
+<label>Email</label>
+<input
+type="email"
+id="regEmail"
+class="input"
+placeholder="Email">
+</div>
+
+<div class="group">
+<label>Password</label>
+<input
+type="password"
+id="regPass"
+class="input"
+placeholder="Password">
+</div>
+
+<div class="group">
+<label>Repeat Password</label>
+<input
+type="password"
+id="regPass2"
+class="input"
+placeholder="Repeat Password">
+</div>
+
+<div class="group">
+
+<button
+type="button"
+class="button"
+onclick="register()">
+
+Register
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+if(localStorage.getItem("login")=="true"){
+window.location.href="shop.html";
+}
+
+function register(){
+
+let user=document.getElementById("regUser").value;
+let email=document.getElementById("regEmail").value;
+let pass=document.getElementById("regPass").value;
+let pass2=document.getElementById("regPass2").value;
+
+if(user==""||email==""||pass==""||pass2==""){
+
+alert("กรุณากรอกข้อมูลให้ครบ");
+
+return;
+
+}
+
+if(pass!=pass2){
+
+alert("Password ไม่ตรงกัน");
+
+return;
+
+}
+
+localStorage.setItem("username",user);
+localStorage.setItem("email",email);
+localStorage.setItem("password",pass);
+
+alert("สมัครสมาชิกสำเร็จ");
+
+document.getElementById("tab-1").checked=true;
+
+document.getElementById("regUser").value="";
+document.getElementById("regEmail").value="";
+document.getElementById("regPass").value="";
+document.getElementById("regPass2").value="";
+
+}
+
+function login(){
+
+let user=document.getElementById("loginUser").value;
+
+let pass=document.getElementById("loginPass").value;
+
+let saveUser=localStorage.getItem("username");
+
+let savePass=localStorage.getItem("password");
+
+if(user==saveUser && pass==savePass){
+
+localStorage.setItem("login","true");
+
+alert("เข้าสู่ระบบสำเร็จ");
+
+window.location.href="shop.html";
+
+}else{
+
+alert("Username หรือ Password ไม่ถูกต้อง");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

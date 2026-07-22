@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YAA Company Pharmacy</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+background:#28a745;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header h3{
+margin-top:10px;
+}
+
+nav{
+background:#1f7a34;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+.search{
+text-align:center;
+margin:25px;
+}
+
+.search input{
+width:350px;
+padding:10px;
+border-radius:5px;
+border:1px solid gray;
+font-size:16px;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+.container h2{
+margin-bottom:20px;
+color:#1f7a34;
+}
+
+.product{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+}
+
+.card{
+
+width:230px;
+background:white;
+border-radius:10px;
+padding:15px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+
+}
+
+.card img{
+width:180px;
+height:180px;
+}
+
+.card h3{
+margin-top:10px;
+}
+
+.price{
+margin:10px;
+color:red;
+font-size:20px;
+font-weight:bold;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1f7a34;
+}
+
+footer{
+margin-top:40px;
+background:#28a745;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>💊 YAA Company Pharmacy</h1>
+
+<p>ร้านขายยาออนไลน์</p>
+
+<h3 id="welcome"></h3>
+
+</header>
+
+<nav>
+
+<a href="#">หน้าแรก</a>
+
+<a href="#">สินค้า</a>
+
+<a href="#">โปรโมชั่น</a>
+
+<a href="#">ติดต่อ</a>
+
+<a href="#" onclick="logout()">ออกจากระบบ</a>
+
+</nav>
+
+<div class="search">
+
+<input
+type="text"
+id="search"
+placeholder="ค้นหาสินค้า..."
+onkeyup="searchProduct()">
+
+</div>
+
+<div class="container">
+
+<h2>สินค้าขายดี</h2>
+
+<div class="product" id="product">
+
+<div class="card">
+<img src="https://via.placeholder.com/180?text=Paracetamol">
+<h3>Paracetamol</h3>
+<p>ยาบรรเทาปวด ลดไข้</p>
+<p class="price">35 บาท</p>
+<button onclick="buy('Paracetamol')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/180?text=Vitamin+C">
+<h3>Vitamin C</h3>
+<p>วิตามินซี 1000 mg</p>
+<p class="price">199 บาท</p>
+<button onclick="buy('Vitamin C')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/180?text=Alcohol">
+<h3>Alcohol 70%</h3>
+<p>แอลกอฮอล์ฆ่าเชื้อ</p>
+<p class="price">59 บาท</p>
+<button onclick="buy('Alcohol 70%')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/180?text=Mask">
+<h3>หน้ากากอนามัย</h3>
+<p>50 ชิ้น / กล่อง</p>
+<p class="price">89 บาท</p>
+<button onclick="buy('หน้ากากอนามัย')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/180?text=Bandage">
+<h3>พลาสเตอร์ยา</h3>
+<p>20 ชิ้น</p>
+<p class="price">45 บาท</p>
+<button onclick="buy('พลาสเตอร์ยา')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/180?text=Cough+Syrup">
+<h3>ยาแก้ไอ</h3>
+<p>120 ml</p>
+<p class="price">85 บาท</p>
+<button onclick="buy('ยาแก้ไอ')">สั่งซื้อ</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>YAA Company Pharmacy</h3>
+
+<p>📍 61/1 บ้านแตง</p>
+
+<p>☎ 08X-XXX-XXXX</p>
+
+<p>📧 yaacompany@email.com</p>
+
+<p>© 2026 YAA Company</p>
+
+</footer>
+
+<script>
+
+if(localStorage.getItem("login")!="true"){
+
+alert("กรุณา Login ก่อน");
+
+window.location.href="index.html";
+
+}
+
+let username=localStorage.getItem("username");
+
+document.getElementById("welcome").innerHTML="ยินดีต้อนรับ : "+username;
+
+function logout(){
+
+localStorage.removeItem("login");
+
+alert("ออกจากระบบเรียบร้อย");
+
+window.location.href="index.html";
+
+}
+
+function buy(name){
+
+alert("เพิ่ม "+name+" ลงในตะกร้าแล้ว");
+
+}
+
+function searchProduct(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let card=document.getElementsByClassName("card");
+
+for(let i=0;i<card.length;i++){
+
+let text=card[i].innerText.toLowerCase();
+
+if(text.indexOf(input)>-1){
+
+card[i].style.display="block";
+
+}else{
+
+card[i].style.display="none";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
